@@ -8,7 +8,7 @@ metadata:
     component: mongodb
     tier: db
 spec:
-  cluserIP: None # This is headless service
+  clusterIP: None # This is headless service
   selector:
     project: roboshop
     component: mongodb
@@ -62,7 +62,7 @@ spec:
   # pvc      
   volumeClaimTemplates:
   - metadata:
-    name: mongodb-data
+      name: mongodb-data
     spec:
       accessModes: ["ReadWriteOnce"]
       storageClassName: roboshop-dev-ebs
