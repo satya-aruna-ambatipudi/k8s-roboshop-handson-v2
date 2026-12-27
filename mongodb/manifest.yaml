@@ -28,7 +28,7 @@ metadata:
     component: mongodb
     tier: db
 spec:
-  replicas: 2
+  replicas: 4
   serviceName: mongodb-headless
   selector:
     matchLabels:
