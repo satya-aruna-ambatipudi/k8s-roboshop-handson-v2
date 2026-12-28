@@ -28,7 +28,7 @@ metadata:
     component: redis
     tier: db
 spec:
-  replicas: 1
+  replicas: {{ .Values.statefulset.replicas }}
   serviceName: redis-headless
   selector:
     matchLabels:
@@ -44,7 +44,7 @@ spec:
     spec:
       containers:
       - name: redis
-        image: redis:7.4.12  
+        image: "{{ .Values.statefulset.imageURL }}:{{ .Values.statefulset.imageVersion }}"  
         resources:
           requests:
             cpu: "50m"
@@ -62,10 +62,10 @@ spec:
       name: redis-data
     spec:
       accessModes: ["ReadWriteOnce"]
-      storageClassName: roboshop-dev-ebs
+      storageClassName: "{{ .Values.statefulset.storageClassName }}"
       resources:
         requests:
-          storage: 1Gi
+          storage: "{{ .Values.statefulset.storage }}"
 ---
 apiVersion: v1
 kind: Service
