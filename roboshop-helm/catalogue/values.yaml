@@ -1,0 +1,10 @@
+configmap:
+  mongourl: mongodb://mongodb:27017/catalogue
+deployment:
+  replicas: 1
+  imageURL: satyaaruna/catalogue
+  imageVersion: 1.0.0
+hpa:
+  minReplicas: 1
+  maxReplicas: 4
+  averageCPU: 80
