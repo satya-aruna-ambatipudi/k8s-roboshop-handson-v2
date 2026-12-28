@@ -28,7 +28,7 @@ metadata:
     component: mongodb
     tier: db
 spec:
-  replicas: "{{ .Values.statefulset.replicas}}"
+  replicas: {{ .Values.statefulset.replicas}}
   serviceName: mongodb-headless
   selector:
     matchLabels:
