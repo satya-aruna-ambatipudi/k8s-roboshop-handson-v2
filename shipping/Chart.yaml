@@ -1,6 +1,0 @@
-apiVersion: v2
-name: mongodb
-version: 0.1.0 # chart version
-description: mongodb helm chart
-appVersion: 1.0.0
-
