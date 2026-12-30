@@ -1,6 +1,9 @@
+secret:
+  RABBITMQ_DEFAULT_USER: "cm9ib3Nob3A="
+  RABBITMQ_DEFAULT_PASS: "cm9ib3Nob3AxMjM="
 statefulset:
   replicas: 1
-  imageURL: satyaaruna/mongodb
-  imageVersion: 1.0.0
+  imageURL: rabbitmq
+  imageVersion: 4.3
   storage: 1Gi
   storageClassName: roboshop-dev-ebs

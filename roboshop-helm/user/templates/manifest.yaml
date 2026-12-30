@@ -4,8 +4,8 @@ metadata:
   name: user
   namespace: roboshop
 data:
-  REDIS_URL: "redis://redis:6379"
-  MONGO_URL: "mongodb://mongodb:27017/users"
+  REDIS_URL: "{{ .Values.configmap.REDIS_URL }}"
+  MONGO_URL: "{{ .Values.configmap.MONGO_URL }}"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -17,7 +17,7 @@ metadata:
     component: user
     tier: backend
 spec:
-  replicas: 1
+  replicas: {{ .Values.deployment.replicas }}
   selector:
     matchLabels:
       project: roboshop
@@ -32,7 +32,7 @@ spec:
     spec:
       containers:
       - name: user
-        image: satyaaruna/user:1.0.0
+        image: "{{ .Values.deployment.imageURL }}:{{ .Values.deployment.imageVersion }}"
         resources:
           requests:
             cpu: "50m"
@@ -75,12 +75,12 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: user
-  minReplicas: 1
-  maxReplicas: 4
+  minReplicas: {{ .Values.hpa.minReplicas }}
+  maxReplicas: {{ .Values.hpa.maxReplicas }}
   metrics:
   - type: Resource 
     resource:
       name: cpu 
       target: 
         type: Utilization
-        averageUtilization: 80
+        averageUtilization: {{ .Values.hpa.averageCPU }}

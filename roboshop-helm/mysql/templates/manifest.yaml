@@ -8,7 +8,7 @@ data:
   # use mysql -u root -p"$MYSQL_ROOT_PASSWORD" to connect from container
   #MYSQL_ROOT_PASSWORD: "Um9ib1Nob3BAMQ=="
   # can connect to mysql without credentials from container
-  MYSQL_ALLOW_EMPTY_PASSWORD: "eWVz"
+  MYSQL_ALLOW_EMPTY_PASSWORD: "{{ .Values.secret.MYSQL_ALLOW_EMPTY_PASSWORD }}"
 ---
 apiVersion: v1
 kind: Service
@@ -40,7 +40,7 @@ metadata:
     component: mysql
     tier: db
 spec:
-  replicas: 1
+  replicas: {{ .Values.statefulset.replicas }}
   serviceName: mysql-headless
   selector:
     matchLabels:
@@ -56,7 +56,7 @@ spec:
     spec:
       containers:
       - name: mysql
-        image: satyaaruna/mysql:1.0.0
+        image: "{{ .Values.statefulset.imageURL }}:{{ .Values.statefulset.imageVersion }}"
         # resources:
         #   requests:
         #     cpu: "50m"
@@ -77,10 +77,10 @@ spec:
       name: mysql-data
     spec:
       accessModes: ["ReadWriteOnce"]
-      storageClassName: roboshop-dev-ebs
+      storageClassName: "{{ .Values.statefulset.storageClassName }}"
       resources:
         requests:
-          storage: 1Gi
+          storage: "{{ .Values.statefulset.storage }}"
 ---
 apiVersion: v1
 kind: Service

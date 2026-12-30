@@ -1,6 +1,8 @@
+secret:
+  MYSQL_ALLOW_EMPTY_PASSWORD: "eWVz"
 statefulset:
   replicas: 1
-  imageURL: satyaaruna/mongodb
+  imageURL: satyaaruna/mysql
   imageVersion: 1.0.0
   storage: 1Gi
   storageClassName: roboshop-dev-ebs

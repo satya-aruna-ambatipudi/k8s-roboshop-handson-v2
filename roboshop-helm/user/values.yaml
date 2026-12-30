@@ -1,6 +1,11 @@
-statefulset:
+configmap:
+  REDIS_URL: "redis://redis:6379"
+  MONGO_URL: "mongodb://mongodb:27017/users"
+deployment:
   replicas: 1
-  imageURL: satyaaruna/mongodb
+  imageURL: satyaaruna/catalogue
   imageVersion: 1.0.0
-  storage: 1Gi
-  storageClassName: roboshop-dev-ebs
+hpa:
+  minReplicas: 1
+  maxReplicas: 4
+  averageCPU: 80
